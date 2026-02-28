@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier tâche</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="/">Accueil</a>
+        <a href="/add">Ajouter</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<div class="form-container">
+
+    <div class="form-card">
+        <div class="form-header">
+            <h2>✏️ Modifier la tâche</h2>
+            <span class="task-id">#<%= task.id %></span>
+        </div>
+
+        <form action="/edit/<%= task.id %>" method="POST" class="modern-form">
+
+            <div class="form-group">
+                <label>Titre</label>
+                <input type="text" name="titre" value="<%= task.titre %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" rows="4"><%= task.description %></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Priorité</label>
+                    <select name="priorite">
+                        <option value="basse" <%= task.priorite==='basse'?'selected':'' %>>Basse</option>
+                        <option value="moyenne" <%= task.priorite==='moyenne'?'selected':'' %>>Moyenne</option>
+                        <option value="haute" <%= task.priorite==='haute'?'selected':'' %>>Haute</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Statut</label>
+                    <select name="statut">
+                        <option value="à faire" <%= task.statut==='à faire'?'selected':'' %>>À faire</option>
+                        <option value="en cours" <%= task.statut==='en cours'?'selected':'' %>>En cours</option>
+                        <option value="terminée" <%= task.statut==='terminée'?'selected':'' %>>Terminée</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date limite</label>
+                    <input type="date" name="date_limite" value="<%= task.date_limite_iso %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Responsable</label>
+                    <input type="text" name="responsable" value="<%= task.responsable %>" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary-modern">
+                    💾 Mettre à jour
+                </button>
+                <a href="/" class="btn-secondary-modern">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

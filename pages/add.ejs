@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une tâche</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="top-nav">
+        <a href="/">Accueil</a>
+        <a href="/add" class="active">Ajouter</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<div class="add-container">
+
+    <div class="add-card">
+        <div class="add-header">
+            <h2> Nouvelle Tâche</h2>
+            <p>Crée une nouvelle mission rapidement</p>
+        </div>
+
+        <form method="POST" class="add-form">
+
+            <div class="input-group">
+                <label>Titre</label>
+                <input type="text" name="titre" placeholder="Ex: Développer API..." required>
+            </div>
+
+            <div class="input-group">
+                <label>Description</label>
+                <textarea name="description" rows="4" placeholder="Description détaillée..."></textarea>
+            </div>
+
+            <div class="row-group">
+                <div class="input-group">
+                    <label>Priorité</label>
+                    <select name="priorite">
+                        <option value="basse">🟢 Basse</option>
+                        <option value="moyenne">🟡 Moyenne</option>
+                        <option value="haute">🔴 Haute</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Date limite</label>
+                    <input type="date" name="date_limite" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Responsable</label>
+                <input type="text" name="responsable" placeholder="Nom du responsable" required>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-add">
+                     Ajouter la tâche
+                </button>
+
+                <a href="/" class="btn-back">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

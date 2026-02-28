@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Gestion des Tâches</title>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="top-nav">
+            <a href="/" class="active">Accueil</a>
+            <a href="/add">Ajouter</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Liste des tâches</h1>
+
+        <section class="card filter-section">
+            <form method="GET" class="filter-form">
+                <input type="text" name="keyword" placeholder="Rechercher...">
+                
+                <select name="statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="à faire">À faire</option>
+                    <option value="en cours">En cours</option>
+                    <option value="terminée">Terminée</option>
+                </select>
+
+                <select name="priorite">
+                    <option value="">Toutes priorités</option>
+                    <option value="basse">Basse</option>
+                    <option value="moyenne">Moyenne</option>
+                    <option value="haute">Haute</option>
+                </select>
+
+                <button type="submit" class="btn-filter">Filtrer</button>
+                <a href="/" class="btn-reset">Reset</a>
+            </form>
+        </section>
+
+        <div class="tasks-list">
+            <% tasks.forEach(task => { %>
+                <div class="task-card <%= task.priorite %>">
+                    <div class="task-content">
+                        <h2 class="task-title"><%= task.titre %></h2>
+                        <p class="task-desc"><%= task.description %></p>
+                        
+                        <div class="task-meta">
+                            <span class="badge badge-priorite <%= task.priorite %>"><%= task.priorite %></span>
+                            <span class="badge badge-statut <%= task.statut.replace(' ', '-') %>"><%= task.statut %></span>
+                            <span class="info"><strong>Limite :</strong> <%= new Date(task.date_limite).toISOString().split('T') %></span>
+                            <span class="info"><strong>Responsable :</strong> <%= task.responsable %></span>
+                        </div>
+                    </div>
+
+                    <div class="task-actions">
+                        <a href="/status/<%= task.id %>" class="btn btn-status">Terminer</a>
+                        <a href="/edit/<%= task.id %>" class="btn btn-edit">Modifier</a>
+                        <a href="/delete/<%= task.id %>" class="btn btn-delete" onclick="return confirm('Supprimer cette tâche ?')">Supprimer</a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>
